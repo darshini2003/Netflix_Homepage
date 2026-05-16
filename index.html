@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Netflix Clone - Watch movies and TV shows online. Stream your favorite content anytime, anywhere.">
+    <title>Netflix Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a href="#" class="navbar-logo" id="navbar-logo">
+                <svg viewBox="0 0 111 30" class="netflix-logo-svg" aria-hidden="true" focusable="false">
+                    <g id="netflix-logo-g">
+                        <path d="M105.062 14.28L111 30c-1.75-.25-3.499-.563-5.28-.845l-3.345-8.686-3.437 7.969c-1.687-.282-3.344-.376-5.031-.595l6.03-13.622L94.468 0h5.063l3.062 7.874L105.875 0h5.125l-5.938 14.28zM90.47 0h-4.594v27.25c1.5.094 3.062.156 4.594.343V0zm-8.563 26.937c-4.187-.281-8.375-.53-12.656-.625V0h4.687v21.875c2.688.062 5.375.28 7.969.405v4.657zM64.25 10.657v4.687h-6.406V26H53.22V0h13.125v4.687h-8.5v5.97h6.406zm-18.906-5.97V26.25c-1.563 0-3.156 0-4.688.062V4.687h-4.844V0h14.406v4.687h-4.874zM30.75 0v22.219c-1.53 0-3.062.094-4.594.094V0h4.594zm-8.437 22.625C17.22 22.625 12.125 22.781 7 23.125V0h4.687v18.437c2.688-.125 5.375-.187 8.063-.187v4.375zM0 0h4.688v27.563c-1.563.187-3.125.375-4.688.625V0z" fill="currentColor"></path>
+                    </g>
+                </svg>
+            </a>
+            <ul class="navbar-links" id="navbar-links">
+                <li><a href="#" class="nav-link active" id="nav-home">Home</a></li>
+                <li><a href="#" class="nav-link" id="nav-tvshows">TV Shows</a></li>
+                <!-- Movies link triggers genres dropdown -->
+                <li class="nav-has-dropdown" id="nav-movies-li">
+                    <a href="#" class="nav-link" id="nav-movies">
+                        Movies
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="white" style="margin-left:4px;vertical-align:middle;"><path d="M7 10l5 5 5-5z"/></svg>
+                    </a>
+                    <!-- GENRES MEGA DROPDOWN -->
+                    <div class="genres-dropdown" id="genres-dropdown">
+                        <div class="genres-panel">
+                            <div class="genres-col">
+                                <p class="genres-col-title">GENRES</p>
+                                <div class="genres-list" id="genres-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                            <div class="genres-divider"></div>
+                            <div class="genres-col">
+                                <p class="genres-col-title">FEATURED</p>
+                                <ul class="genres-featured-list">
+                                    <li><a href="#" class="genre-link" data-category="popular">Popular on Netflix</a></li>
+                                    <li><a href="#" class="genre-link" data-category="top_rated">Top Rated</a></li>
+                                    <li><a href="#" class="genre-link" data-category="upcoming">Upcoming</a></li>
+                                    <li><a href="#" class="genre-link" data-category="now_playing">Now Playing</a></li>
+                                    <li><a href="#" class="genre-link" data-category="trending">Trending This Week</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#" class="nav-link" id="nav-new">New &amp; Popular</a></li>
+                <li><a href="#" class="nav-link" id="nav-mylist">My List</a></li>
+                <li><a href="#" class="nav-link" id="nav-browse">Browse by Languages</a></li>
+            </ul>
+        </div>
+        <div class="navbar-right">
+
+            <!-- SEARCH BAR -->
+            <div class="search-container" id="search-container">
+                <button class="nav-icon-btn search-icon-btn" id="search-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 21L15.5 15.5M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <input type="text" class="search-input" id="search-input" placeholder="Titles, genres, people..." aria-label="Search movies"/>
+                <button class="search-clear-btn" id="search-clear-btn" aria-label="Clear search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <button class="nav-icon-btn" id="notification-btn" aria-label="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- PROFILE WITH DROPDOWN MENU -->
+            <div class="profile-wrapper" id="profile-wrapper">
+                <div class="profile-trigger" id="profile-trigger">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" class="profile-avatar" id="profile-avatar">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="white" class="dropdown-arrow" id="dropdown-arrow">
+                        <path d="M7 10l5 5 5-5z"/>
+                    </svg>
+                </div>
+                <!-- PROFILE DROPDOWN MENU -->
+                <div class="profile-menu" id="profile-menu">
+                    <div class="profile-menu-caret"></div>
+                    <div class="profile-accounts">
+                        <div class="profile-account-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile 1" class="menu-avatar">
+                            <span>Profile 1</span>
+                        </div>
+                        <div class="profile-account-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Kids" class="menu-avatar kids-avatar">
+                            <span>Kids</span>
+                        </div>
+                    </div>
+                    <div class="profile-menu-divider"></div>
+                    <ul class="profile-menu-list">
+                        <li>
+                            <a href="#" class="profile-menu-item" id="menu-manage">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                Manage Profiles
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="profile-menu-item" id="menu-transfer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                Transfer Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="profile-menu-item" id="menu-account">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+                                Account
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="profile-menu-item" id="menu-help">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                Help Centre
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-signout" id="menu-signout">Sign out of Netflix</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== SEARCH RESULTS PAGE (Hidden by default) ===== -->
+    <section class="search-results-section" id="search-results-section">
+        <div class="search-results-header">
+            <h2 class="search-results-title" id="search-results-title">Search Results</h2>
+        </div>
+        <div class="search-results-grid" id="search-results-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ===== GENRE RESULTS PAGE (Hidden by default) ===== -->
+    <section class="genre-results-section" id="genre-results-section">
+        <div class="genre-results-header">
+            <button class="genre-back-btn" id="genre-back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back
+            </button>
+            <h2 class="genre-results-title" id="genre-results-title">Genre</h2>
+        </div>
+        <div class="genre-results-grid" id="genre-results-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section" id="hero-section">
+        <div class="hero-backdrop" id="hero-backdrop"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-content" id="hero-content">
+            <span class="hero-badge" id="hero-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#e50914" stroke="#e50914" stroke-width="1"/>
+                </svg>
+                <span id="hero-badge-text">New Release</span>
+            </span>
+            <h1 class="hero-title" id="hero-title">Loading...</h1>
+            <p class="hero-description" id="hero-description"></p>
+            <div class="hero-meta" id="hero-meta">
+                <span class="hero-rating" id="hero-rating"></span>
+                <span class="hero-year" id="hero-year"></span>
+            </div>
+            <div class="hero-buttons">
+                <button class="hero-btn hero-btn-play" id="hero-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+                    Play
+                </button>
+                <button class="hero-btn hero-btn-info" id="hero-info-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    More Info
+                </button>
+            </div>
+        </div>
+        <div class="hero-age-rating" id="hero-age-rating">
+            <span class="age-badge">U/A 13+</span>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content">
+
+        <!-- Top 10 Trending Section -->
+        <section class="movie-row top-10-row" id="trending-section">
+            <h2 class="row-title" id="trending-title">
+                <span class="top10-badge">TOP 10</span> Trending Now
+            </h2>
+            <div class="row-container">
+                <button class="row-arrow row-arrow-left" id="trending-left-arrow" aria-label="Scroll left">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="row-posters top-10-posters" id="trending-posters"></div>
+                <button class="row-arrow row-arrow-right" id="trending-right-arrow" aria-label="Scroll right">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Genre Sections — Populated by JS -->
+        <div id="genre-rows-container"></div>
+
+    </main>
+
+    <!-- ===== MOVIE DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="movie-modal">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="modal-backdrop-container" id="modal-backdrop-container">
+                <img src="" alt="" class="modal-backdrop" id="modal-backdrop">
+                <div class="modal-backdrop-gradient"></div>
+                <div class="modal-hero-buttons">
+                    <button class="hero-btn hero-btn-play" id="modal-play-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+                        Play
+                    </button>
+                    <button class="modal-circle-btn" id="modal-add-btn" aria-label="Add to My List">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <button class="modal-circle-btn" id="modal-like-btn" aria-label="Like">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-grid">
+                    <div class="modal-info-left">
+                        <div class="modal-meta">
+                            <span class="modal-rating" id="modal-rating"></span>
+                            <span class="modal-year" id="modal-year"></span>
+                            <span class="modal-runtime" id="modal-runtime"></span>
+                            <span class="modal-quality">HD</span>
+                        </div>
+                        <p class="modal-description" id="modal-description"></p>
+                    </div>
+                    <div class="modal-info-right">
+                        <p class="modal-detail-item"><span class="modal-detail-label">Genres: </span><span id="modal-genres"></span></p>
+                        <p class="modal-detail-item"><span class="modal-detail-label">Rating: </span><span id="modal-vote-avg"></span></p>
+                        <p class="modal-detail-item"><span class="modal-detail-label">Popularity: </span><span id="modal-popularity"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#141414"/></svg>
+            </a>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <a href="#">Audio Description</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Legal Notices</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Help Centre</a>
+                <a href="#">Jobs</a>
+                <a href="#">Cookie Preferences</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Gift Cards</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Corporate Information</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Media Centre</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-service-code">
+            <button class="service-code-btn" id="service-code-btn">Service Code</button>
+        </div>
+        <p class="footer-copyright">&copy; 2026 Netflix Clone. Built for educational purposes.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
